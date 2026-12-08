@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **Solution alignment spec is now marked approved and implemented.** The status line of `docs/SOLUTION-ALIGNMENT.md` no longer says "proposal, pending owner approval": the owner decisions of 2026-10-13 are applied (core done, master solution regenerated 2026-12-08).
+
+- **The desktop samples build from any checkout.** The five desktop samples (`foundations`, `printing`,
+  `resources`, `ribbon`, `storage`) located the Kubuno desktop framework at a fixed drive path (`Z:\src\core\desktop`)
+  in their `.rsproj` and `Cargo.toml`; they now find it in the `core` repository next to this one
+  (`..\..\..\core\desktop`), so they build wherever the repositories are checked out side by side. Setting
+  `KubunoDesktopSrc` still overrides it.
+
 - **The Toolbox is no longer empty when editing a mobile view.** A `.kbview` / `.kbcontrol` of a `kubuno-mobile-*`
   crate, bridged to the web design surface, got no Toolbox controls: the surface renders with the shared web
   vocabulary, but the Toolbox read a registry *file*, and the bundled design host (used for mobile) exposed none -

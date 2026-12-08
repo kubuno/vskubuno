@@ -3,7 +3,7 @@
   <!-- The printing sample (vskubuno docs/PRINTING.md), made from the Kubuno Desktop Application template. -->
   <PropertyGroup>
     <CargoPackage>printing-desktop</CargoPackage>
-    <KubunoDesktopSrc Condition="'$(KubunoDesktopSrc)' == ''">Z:\src\core\desktop</KubunoDesktopSrc>
+    <KubunoDesktopSrc Condition="'$(KubunoDesktopSrc)' == ''">$(MSBuildProjectDirectory)\..\..\..\core\desktop</KubunoDesktopSrc>
     <KubunoDesktopCrates Condition="'$(KubunoDesktopCrates)' == ''">$(KubunoDesktopSrc)\windows</KubunoDesktopCrates>
     <!-- Its own cargo target directory (see the template's comment). -->
     <CargoTargetDir Condition="'$(CARGO_TARGET_DIR)' != ''">$(CARGO_TARGET_DIR)\rsproj\$(CargoPackage)</CargoTargetDir>

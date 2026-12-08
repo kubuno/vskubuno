@@ -1,7 +1,7 @@
 # Solution ↔ disk alignment (target spec)
 
-> Status: **proposal, pending owner approval.** Once approved, the rules below are implemented in the
-> generator (`ProjectNaming`, `PlatformLayout`, `WebRepository`, `CoreRepository`) and this file becomes the
+> Status: **approved by the owner (2026-10-13, see §9) and implemented**: core done, master solution regenerated 2026-12-08. The rules below are implemented in the
+> generator (`ProjectNaming`, `PlatformLayout`, `WebRepository`, `CoreRepository`) and this file is the
 > reference for the layout. See also [WEB.md](WEB.md) and [RSPROJ.md](RSPROJ.md).
 
 ## 1. Why

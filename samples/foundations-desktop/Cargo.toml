@@ -17,6 +17,6 @@ publish = false
 [dependencies]
 # Kubuno, from a local checkout of github.com/kubuno/core (the framework's Windows crates in `desktop/windows`), like the
 # Kubuno Desktop Application template (change it here AND <KubunoDesktopCrates> in the .rsproj).
-kubuno-desktop = { path = "Z:/src/core/desktop/windows/kubuno-desktop" }
+kubuno-desktop = { path = "../../../core/desktop/windows/kubuno-desktop" }
 # The custom controls of another crate of the application: usable in the views like its own.
 foundations-controls = { path = "controls" }
