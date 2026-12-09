@@ -1,14 +1,18 @@
 # Kubuno.Mobile - the mobile layer
 
-The Visual Studio side of **Kubuno mobile apps** on Android, iOS and iPadOS: the multi-app Gradle/Kotlin repository
-(`mobile`, ex-`android`) today, and Kubuno views rendered by the portable Rust UI engine tomorrow (docs/ARCHITECTURE.md,
-"Roadmap - Kubuno mobile apps in the same VSIX" and "Roadmap - Kubuno view rendering engine for mobile").
+The Visual Studio side of **Kubuno mobile apps** on Android, iOS and iPadOS: the Rust mobile apps (the shared engine in
+`kubuno/core` `mobile/` - renderer, account, sign-in and platform services - and each module's `mobile/` crates), built
+as `.rsproj` projects by the Rust layer, with their `.kbview` screens rendered by the portable Rust UI engine
+(docs/ARCHITECTURE.md, "Roadmap - Kubuno mobile apps in the same VSIX" and "Roadmap - Kubuno view rendering engine for
+mobile"; study in docs/MOBILE-RUST-FEASIBILITY.md).
 
 ## Status
 
-Skeleton. `MobileLayer` is created by `KubunoPackage.CreateLayers` and runs through the same `KubunoLayer` hooks as the
-Rust and Desktop layers; it has no feature yet. The assembly ships in the VSIX and is a `MefComponent` asset, so its first
-MEF part needs no manifest change.
+`MobileLayer` is created by `KubunoPackage.CreateLayers` and runs through the same `KubunoLayer` hooks as the Rust and
+Desktop layers; it has few features of its own yet. The Rust mobile crates already build through the Rust layer, and
+the `.kbview` / `.kbcontrol` files of a `kubuno-mobile-*` crate open in the shared view designer on the web design
+surface (a bridge until a native mobile design surface exists). Android compilation needs the Android NDK; iOS builds
+need a Mac.
 
 ## Rules
 
