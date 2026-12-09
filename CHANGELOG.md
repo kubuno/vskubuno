@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The extension now pins `Kubuno.Rust.Sdk` 1.1.2.** The `.rsproj` generator (`Generate Rust projects`) and the Web
+  solution generator still emitted `Kubuno.Rust.Sdk/1.1.1`; both now reference 1.1.2, matching the SDK package already
+  shipped under `tools\SdkFeed` and the project templates, so generated projects get the `CargoWorkspaceBuildArgs` fix.
+
 ### Fixed
 
 - **`CargoWorkspaceBuildArgs` now passes several cargo arguments (Kubuno.Rust.Sdk 1.1.2).** The space-separated list was
