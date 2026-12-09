@@ -3,7 +3,7 @@
   xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011"
   xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
     <Metadata>
-        <Identity Id="Kubuno.VisualStudio.a3f0e6c2-5b1d-4e6a-8b1a-9c1a2f3e4d5c" Version="1.0.0" Language="en-US" Publisher="Kubuno" />
+        <Identity Id="Kubuno.VisualStudio.a3f0e6c2-5b1d-4e6a-8b1a-9c1a2f3e4d5c" Version="1.0.1" Language="en-US" Publisher="Kubuno" />
         <DisplayName>Kubuno for Visual Studio</DisplayName>
         <Description xml:space="preserve">Rust language support (rust-analyzer, syntax coloring, rustfmt) for developing Kubuno modules in Visual Studio.</Description>
         <MoreInfo>https://github.com/kubuno/vskubuno</MoreInfo>

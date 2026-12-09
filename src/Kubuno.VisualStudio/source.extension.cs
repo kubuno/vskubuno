@@ -14,7 +14,7 @@ namespace Kubuno.VisualStudio
         public const string Name = "Kubuno for Visual Studio";
         public const string Description = @"Rust language support (rust-analyzer, syntax coloring, rustfmt) for developing Kubuno modules in Visual Studio.";
         public const string Language = "en-US";
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
         public const string Author = "Kubuno";
         public const string Tags = "Rust;Cargo;rust-analyzer;Kubuno";
     }

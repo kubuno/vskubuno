@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The extension version is now 1.0.1.** The VSIX identity version had stayed at 1.0.0, so the VSIX installer
+  refused the rebuilt package as "already installed"; the bump lets it replace the installed extension.
 - **The extension now pins `Kubuno.Rust.Sdk` 1.1.2.** The `.rsproj` generator (`Generate Rust projects`) and the Web
   solution generator still emitted `Kubuno.Rust.Sdk/1.1.1`; both now reference 1.1.2, matching the SDK package already
   shipped under `tools\SdkFeed` and the project templates, so generated projects get the `CargoWorkspaceBuildArgs` fix.
