@@ -922,7 +922,7 @@ own controls and `ExtensionSlot` placeholders, never another module's controls. 
 ## 12. WV-1 as built (2026-10-02)
 
 Two platform-neutral crates were split out of `kubuno-desktop-views` (`desktop/windows/src/crates/`), both in the workspace
-and in `Kubuno.Desktop.slnx` under `/Libraries/` (`.rsproj`, `Kubuno.Rust.Sdk/1.1.1`). Neither depends on
+and in `Kubuno.Desktop.slnx` under `/Libraries/` (`.rsproj`, `Kubuno.Rust.Sdk/1.1.2`). Neither depends on
 `kubuno_desktop_ui`, `kubuno_desktop_controls`, `windows` or any C library.
 
 | Crate | Depends on | Holds |

@@ -1,4 +1,4 @@
-<Project Sdk="Kubuno.Rust.Sdk/1.1.1">
+<Project Sdk="Kubuno.Rust.Sdk/1.1.2">
 
   <!-- The ribbon sample (vskubuno docs/RIBBON.md), made from the Kubuno Desktop Application template. -->
   <PropertyGroup>

@@ -387,7 +387,9 @@
          workspace that builds with the same settings, so MSBuild builds it once. Escaped, since a
          value may hold ';' (features, cargo arguments). -->
     <PropertyGroup>
-      <_KubunoWorkspaceBuildArgList>$(CargoWorkspaceBuildArgs.Trim().Replace(' ', ';'))</_KubunoWorkspaceBuildArgList>
+      <!-- Kept space-separated: a ';' here would be escaped (%3B) on its way through the MSBuild task's Properties
+           and reach cargo as one argument. KubunoCargoWorkspace.proj splits the list on spaces. -->
+      <_KubunoWorkspaceBuildArgList>$(CargoWorkspaceBuildArgs.Trim())</_KubunoWorkspaceBuildArgList>
     </PropertyGroup>
     <ItemGroup>
       <_KubunoWorkspaceBuildProperty Include="CargoWorkspaceRoot=$([MSBuild]::Escape('$(CargoWorkspaceRoot)'))" />

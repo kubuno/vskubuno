@@ -34,7 +34,8 @@
          errors) from being built, so every error of the workspace reaches the Error List in one build,
          and a program that did build can still be started ("run the last successful build"). -->
     <_KubunoWorkspaceBuildArg Include="--keep-going" />
-    <_KubunoWorkspaceBuildArg Include="$(CargoWorkspaceBuildArgs)" />
+    <!-- Space-separated list (for example: exclude a, exclude b): one cargo argument per word. -->
+    <_KubunoWorkspaceBuildArg Include="$([System.String]::Copy('$(CargoWorkspaceBuildArgs)').Trim().Split(' '))" />
   </ItemGroup>
 
   <!--

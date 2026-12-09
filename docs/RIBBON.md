@@ -109,8 +109,8 @@ Component
          ├─ RibbonComboBox         IsEditable, Width, Text, SelectedValue, ItemsSource   children: Option
          ├─ RibbonTextBox          Width, Text
          ├─ RibbonNumericField     Minimum, Maximum, Increment, Value, Width
-         ├─ RibbonGallery          Display = InRibbon | DropDown | InMenu, Rows, Columns, ItemWidth,
-         │                         ItemHeight, SelectedValue, OnItemClick   children: RibbonGalleryCategory | RibbonGalleryItem
+         ├─ RibbonGallery          Display = InRibbon | DropDown | InMenu | Inline, Rows, Columns, ItemWidth,
+         │                         ItemHeight, MinVisibleItems, SelectedValue, OnItemClick   children: RibbonGalleryCategory | RibbonGalleryItem
          ├─ RibbonGalleryCategory  Header                                   children: RibbonGalleryItem
          ├─ RibbonGalleryItem      Value, Label, Icon, Color, (custom preview by derivation)
          ├─ RibbonLabel            (customUI labelControl)
@@ -197,8 +197,12 @@ It takes one of three forms:
 `<GroupSizeDefinition>` child gated under `RibbonGroup`. It is an open question for the format owners;
 §9 lists it.)
 
-**Collapse order.** A tab's `ScalingPolicy` holds the ideal sizes plus an ordered list of steps. When the tab
-does not fit at a given width, the steps are applied in order until it fits; a step never makes a group larger.
+**Collapse order.** When a tab does not fit at a given width, the engine scales it down in this order, like Office,
+stopping at the first step where it fits: (1) **inline galleries lose items**, one at a time, right-most group first,
+down to `MinVisibleItems` (default 3; see below), (2) the **`ScalingPolicy` steps** below, in order (large controls
+become medium / small), (3) the **automatic tail**: the right-most group not yet folded becomes its chip, one by one.
+A tab's `ScalingPolicy` holds the ideal sizes plus the ordered list of steps of stage 2; a step never makes a group
+larger.
 
 ```xml
 <RibbonTab x:Name="tab_home" Header="Accueil">
@@ -213,7 +217,12 @@ does not fit at a given width, the steps are applied in order until it fits; a s
 </RibbonTab>
 ```
 
-Without a policy, `Auto` applies: right-most group first, `Large` straight to `Collapsed`. That is exactly what
+**Inline galleries** (`RibbonGallery Display="Inline"`, the style strip) shrink in stage 1: the gallery shows fewer
+chips, gets a scroll column (up / down / « more », the latter opening every item in a panel) and never goes below
+`MinVisibleItems` chips (default 3, i.e. `DEFAULT_MIN_VISIBLE_ITEMS`; a gallery with that many items or fewer does not
+shrink). A folded group shows all its items again in its popover. Stage 1 applies even without a policy.
+
+Without a policy, `Auto` applies to stages 2-3: right-most group first, `Large` straight to `Collapsed`. That is exactly what
 `kubuno_desktop_ui::ribbon` does today (the folding loop around `ribbon.rs:935`), so migrating Documents keeps
 pixel parity until someone writes a policy.
 

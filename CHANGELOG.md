@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **`CargoWorkspaceBuildArgs` now passes several cargo arguments (Kubuno.Rust.Sdk 1.1.2).** The space-separated list was
+  joined with `;`, which MSBuild escaped on its way to the workspace build, so cargo received one argument and
+  `--exclude A --exclude B` failed. The list now stays space-separated and `KubunoCargoWorkspace.proj` splits it into
+  one argument per word. The shipped SDK, the project templates, the samples and the extension's bundled feed
+  package are on `Kubuno.Rust.Sdk/1.1.2`.
+
 - **Solution alignment spec is now marked approved and implemented.** The status line of `docs/SOLUTION-ALIGNMENT.md` no longer says "proposal, pending owner approval": the owner decisions of 2026-10-13 are applied (core done, master solution regenerated 2026-12-08).
 
 - **The desktop samples build from any checkout.** The five desktop samples (`foundations`, `printing`,

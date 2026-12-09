@@ -24,7 +24,7 @@ adapter untouched. The frontends are Visual Studio's own JavaScript project type
 **Tools > Kubuno Web: Generate Solution** (on the repository of the active document or open solution, else a folder
 picker) writes, for a Kubuno repository - recognized by its manifests, no `cargo metadata` needed:
 
-- one `.rsproj` next to each Cargo package (`Kubuno.Rust.Sdk/1.1.1`), named after its project (section 12:
+- one `.rsproj` next to each Cargo package (`Kubuno.Rust.Sdk/1.1.2`), named after its project (section 12:
   `Kubuno.Core.Server.rsproj` for `kubuno-core`, `Kubuno.Core.Db.rsproj`, `Kubuno.Drive.Server.rsproj` for a module's
   backend, `Kubuno.P2pnas.Core.rsproj`...; `<CargoPackage>` keeps the crate name). The package F5 starts - `kubuno-core` for the
   core, the module's package for a module - also names `<Sdk Name="Kubuno.Web.Sdk" Version="1.0.2" />` and its
