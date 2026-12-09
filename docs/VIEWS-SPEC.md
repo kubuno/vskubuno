@@ -473,7 +473,7 @@ The user requirement « pour la version web, tu vas devoir rapatrier la police u
   events use the view's file stem (`notes_settings_page_load`, like `Form1_Load`).
 - Every control (`Control` in its `base_chain`) has the **common events** (`common: true`, `inherited_from:
   "Control"`): `OnClick`, `OnDoubleClick`, `OnMouse*`, `OnKey*`, `OnEnter`/`OnLeave`, `OnGotFocus`/`OnLostFocus`,
-  `OnResize`, `OnSizeChanged`, `OnDrag*`; desktop-only: `OnValidating`/`OnValidated`, `OnMove`,
+  `OnResize`, `OnSizeChanged`, `OnDrag*`; mobile-only: `OnLongPress` (a finger held still for 500 ms on the element, or on a descendant with no `OnLongPress` of its own, fires it once while the finger is still down; the lift is then no `OnClick`; the shared grammar needs no change since any `On<Upper>` attribute is an event); desktop-only: `OnValidating`/`OnValidated`, `OnMove`,
   `OnLocationChanged`, `OnPaint`. The view's root also takes the **view events** (`root_only: true`, `inherited_from:
   "View"`): `OnLoad`, `OnShown` (both), the window events (desktop), `OnUnload` (web only).
 - `default_event`: the event the designer's double-click handles (`OnClick` for a button); the view's root uses
